@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px var(--tw-shadow-color), 4px 4px 0 #043b12;
+  }
+  .text-shadow-sm {
+    text-shadow: 0 0 8px var(--tw-shadow-color);
+  }
+  .pokemon-dialog {
+    border: 6px solid #4a4a4a;
+    border-radius: 12px;
+    background: #f8f8f8;
+    color: #1a1a1a;
+    box-shadow: inset 0 0 0 4px #b8b8b8, 4px 4px 0px rgba(0,0,0,0.3);
+  }
+}
+
+@layer components {
+  .pixel-panel {
+    @apply border-4 border-game-green bg-game-panel shadow-[0_0_22px_rgba(25,255,49,0.35),0_22px_60px_rgba(0,0,0,0.55)];
+  }
+  
+  .pixel-button {
+    @apply border-4 border-game-green text-game-green-soft bg-black/70 px-6 py-3 cursor-pointer uppercase shadow-[4px_4px_0_rgba(25,255,49,0.3)] transition-all hover:text-white hover:bg-game-green/20 hover:-translate-x-0.5 hover:-translate-y-0.5;
+  }
+
+  .glass-panel {
+    @apply border-2 border-white/30 bg-game-ink/80 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)];
+  }
+
+  .boss-aura {
+    @apply relative;
+  }
+  
+  .boss-aura::before {
+    content: '';
+    @apply absolute inset-[-30%] rounded-full opacity-60 pointer-events-none;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.8) 0%, transparent 70%);
+    animation: pulse-aura 2s infinite alternate, spin 6s linear infinite;
+  }
+
+  .miniboss-aura::before {
+    content: '';
+    @apply absolute inset-[-30%] rounded-full opacity-60 pointer-events-none;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.8) 0%, transparent 70%);
+    animation: pulse-aura 2s infinite alternate, spin 6s linear infinite reverse;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Custom map path animation */
+.path-line {
+  stroke-dasharray: 10 10;
+  animation: dash 20s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes pulse-aura {
+  0% { transform: scale(0.8); opacity: 0.4; }
+  100% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes boss-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+}
+
+.animate-boss-idle {
+  animation: boss-shake 3s infinite;
+}
+
+@keyframes hit-flash {
+  0%, 100% { filter: brightness(1); transform: translateX(0); }
+  20% { filter: brightness(2) contrast(2) drop-shadow(0 0 20px red); transform: translateX(-10px); }
+  40% { filter: brightness(1) drop-shadow(0 0 20px white); transform: translateX(10px); }
+  60% { filter: brightness(2) contrast(2) drop-shadow(0 0 20px red); transform: translateX(-10px); }
+  80% { filter: brightness(1) drop-shadow(0 0 20px white); transform: translateX(10px); }
+}
+
+.hit-animation {
+  animation: hit-flash 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-10px, -5px); }
+  20%, 40%, 60%, 80% { transform: translate(10px, 5px); }
+}
+
+.animate-screen-shake {
+  animation: screen-shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.vignette-red::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(255, 0, 0, 0.8);
+  animation: fade-out 0.4s ease-out forwards;
+  z-index: 50;
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  20% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+  80% { opacity: 1; transform: translateY(-40px) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.8); }
+}
+
+.animate-fade-up {
+  animation: fade-up 1.5s ease-out forwards;
+}
